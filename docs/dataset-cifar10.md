@@ -33,3 +33,5 @@ $y$ tem shape `(m, 1)`: uma coluna, com o **rótulo inteiro da classe** (0 a 9) 
 | 7 | cavalo |
 | 8 | navio |
 | 9 | caminhão |
+
+O mapeamento também está disponível como `CIFAR10_CLASSES` em `src.data`, para reutilização nos notebooks.

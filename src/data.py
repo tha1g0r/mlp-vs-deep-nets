@@ -10,6 +10,20 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 os.environ["KERAS_HOME"] = str(_REPO_ROOT / ".keras-cache")
 
 
+CIFAR10_CLASSES: dict[int, str] = {
+	0: "airplane",
+	1: "automobile",
+	2: "bird",
+	3: "cat",
+	4: "deer",
+	5: "dog",
+	6: "frog",
+	7: "horse",
+	8: "ship",
+	9: "truck",
+}
+
+
 class Cifar10Data(NamedTuple):
 	x_train: np.ndarray
 	x_val: np.ndarray
