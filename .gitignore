@@ -3,3 +3,5 @@ docs/enunciado-trabalho.md
 .python-runtime/
 .uv-cache/
 /.keras-cache/
+__pycache__/
+*.py[cod]
