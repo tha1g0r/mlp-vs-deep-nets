@@ -2,3 +2,4 @@ docs/enunciado-trabalho.md
 .venv/
 .python-runtime/
 .uv-cache/
+/.keras-cache/
