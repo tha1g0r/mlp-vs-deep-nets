@@ -34,7 +34,7 @@ class Cifar10Data(NamedTuple):
 
 
 def load_cifar10() -> Cifar10Data:
-	"""Load normalized CIFAR-10 arrays using the shared stratified split."""
+	"""Load CIFAR-10 arrays standardized with training-set channel statistics."""
 	from tensorflow.keras.datasets import cifar10 # pyright: ignore[reportMissingImports]
 
 	(x_train_full, y_train_full), (x_test, y_test) = cifar10.load_data()
@@ -51,6 +51,13 @@ def load_cifar10() -> Cifar10Data:
 		x_train.astype("float32") / 255.0,
 		x_val.astype("float32") / 255.0,
 		x_test.astype("float32") / 255.0,
+	)
+	channel_mean = x_train.mean(axis=(0, 1, 2), keepdims=True)
+	channel_std = x_train.std(axis=(0, 1, 2), keepdims=True)
+	x_train, x_val, x_test = (
+		(x_train - channel_mean) / channel_std,
+		(x_val - channel_mean) / channel_std,
+		(x_test - channel_mean) / channel_std,
 	)
 	y_train, y_val, y_test = y_train.ravel(), y_val.ravel(), y_test.ravel()
 
