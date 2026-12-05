@@ -5,3 +5,4 @@ docs/enunciado-trabalho.md
 /.keras-cache/
 __pycache__/
 *.py[cod]
+docs/notes.txt
